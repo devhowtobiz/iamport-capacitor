@@ -45,14 +45,14 @@ public class IamportCapacitor extends Plugin {
     private void payResult(PluginCall call, ActivityResult result) {
         int resultCode = result.getResultCode();
         Log.d("log", "payResult:" + resultCode);
-        if (resultCode == RESULT_CODE_FOR_BACK) {
-            // 뒤로가기 버튼 눌렀을때
+        Intent data = result.getData();
+        // 앱 아이콘으로 돌아오면 singleTask인 앱 화면이 결제창을 없애 결과 없이(data == null) 끝난다
+        if (resultCode == RESULT_CODE_FOR_BACK || data == null) {
+            // 뒤로가기 버튼을 눌렀거나 결제창이 사라졌을때
 
             notifyListeners("IMPBack", null);
         } else {
             // 정상적으로 결제 프로세스 종료됐을때
-            Intent data = result.getData();
-
             Bundle extras = data.getExtras();
             String url = extras.getString("url");
 
