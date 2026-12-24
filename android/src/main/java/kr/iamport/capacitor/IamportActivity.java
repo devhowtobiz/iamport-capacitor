@@ -37,9 +37,18 @@ public class IamportActivity extends Activity {
         webview.loadUrl(IamportCapacitor.WEBVIEW_PATH);
         webview.setWebChromeClient(new IamportWebChromeClient());
 
+        // 프로세스 복원(OS의 액티비티 재생성) 시 결제 파라미터가 유실돼 extras/type이 null이 될 수 있음 → NPE 대신 안전 종료
         Bundle extras = getIntent().getExtras();
+        if (extras == null) {
+            finish();
+            return;
+        }
         String type = extras.getString("type");
         String params = extras.getString("params");
+        if (type == null) {
+            finish();
+            return;
+        }
         switch (type) {
             case "nice": { // 나이스 && 실시간 계좌이체
                 webViewClient = new IamportNiceWebViewClient(this, params);
